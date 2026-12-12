@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lo 视觉晋升手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+<style>
+/* Layout: a production bible. Cover with the three-step ladder, an intel file per person,
+   then budget sheets, location sheets, contract clauses, and a milestone checklist you tick off. */
+:root{
+  --paper:#F4EFE6;     /* 象牙色画册纸 */
+  --sheet:#FBF8F2;
+  --ink:#2A1A22;       /* 酒红黑 */
+  --muted:#6B5A63;
+  --line:#DCD1C3;
+  --wine:#8A1F3F;      /* 哥特酒红 */
+  --wine-soft:#F2DEE3;
+  --gold:#8C6D24;      /* 洛可可旧金 */
+  --gold-soft:#F1E7CF;
+  --ok:#2F6B53;
+  --warn:#A3401C;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --latin:"Cormorant Garamond","Noto Serif SC",serif;
+  --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141015; --sheet:#1C171D; --ink:#EEE6EA; --muted:#A898A2; --line:#352B32;
+    --wine:#E8879F; --wine-soft:#3B2029; --gold:#D8B96E; --gold-soft:#2E2718;
+    --ok:#7CC3A4; --warn:#F09A6E;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--wine);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+strong{font-weight:700}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.brand{font-family:var(--serif);font-weight:900;font-size:17px;white-space:nowrap;text-decoration:none}
+.brand i{font-family:var(--latin);font-style:italic;font-weight:500;color:var(--wine);margin-right:2px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{padding:5px 10px;border-radius:2px;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:var(--sheet)}
+.pill{font-family:var(--mono);font-size:13px;padding:3px 10px;border:1.5px solid var(--wine);color:var(--wine);border-radius:2px;white-space:nowrap;text-decoration:none;font-variant-numeric:tabular-nums}
+
+/* ---------- page ---------- */
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:32px 72px;display:grid;gap:88px}
+section{min-width:0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+h2{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+h2 .no{font-family:var(--latin);font-style:italic;font-weight:500;color:var(--wine);margin-right:10px}
+.sec-head p{margin:0;color:var(--muted);max-width:58ch}
+h3{margin:40px 0 12px;font-family:var(--serif);font-weight:700;font-size:1.22rem;line-height:1.4}
+h3:first-child{margin-top:0}
+h4{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:1.05rem}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin-bottom:6px}
+li::marker{color:var(--wine)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;line-height:1.6;padding:0 6px;border:1px solid currentColor;border-radius:2px;vertical-align:2px;white-space:nowrap}
+.tag.ok{color:var(--ok)}
+.tag.est{color:var(--gold)}
+.tag.no{color:var(--warn)}
+
+/* ---------- cover ---------- */
+.cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px 56px;align-items:start}
+.eyebrow{margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--muted)}
+.title{margin:.25em 0 .15em;font-family:var(--serif);font-weight:900;font-size:clamp(2.8rem,8vw,5.4rem);line-height:1.02;letter-spacing:-.01em}
+.subtitle{margin:0 0 1em;font-family:var(--serif);font-weight:700;font-size:clamp(1.05rem,2.2vw,1.35rem);letter-spacing:.06em}
+.subtitle span{color:var(--wine)}
+.lede{margin:0;font-size:17px;max-width:54ch}
+.facts{display:flex;flex-wrap:wrap;gap:16px 34px;margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.facts div{display:grid}
+.facts dt{font-size:12px;color:var(--muted);order:2}
+.facts dd{margin:0;font-family:var(--latin);font-weight:700;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums;order:1}
+
+.ladder{display:grid;gap:10px;counter-reset:step}
+.rung{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--wine);padding:14px 16px 12px;position:relative}
+.rung .lv{font-family:var(--mono);font-size:12px;color:var(--wine);letter-spacing:.08em}
+.rung h4{margin:2px 0 4px;font-size:1.15rem}
+.rung p{margin:0;font-size:14px;color:var(--muted)}
+.rung:nth-child(2){margin-left:16px}
+.rung:nth-child(3){margin-left:32px}
+
+.truths{margin-top:-44px;background:var(--wine-soft);border:1px solid var(--line);padding:20px 22px 10px}
+.truths h3{margin:0 0 10px;font-size:1.1rem}
+.truths ol{padding-left:1.4em}
+
+/* ---------- blocks ---------- */
+.note,.warn,.verify{border:1px solid var(--line);background:var(--sheet);padding:14px 18px 4px;margin:16px 0}
+.warn{border-left:4px solid var(--warn)}
+.verify{border-left:4px solid var(--gold)}
+.note{border-left:4px solid var(--ok)}
+.note b,.warn b,.verify b{font-family:var(--serif)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--sheet);border:1px solid var(--line);padding:18px 18px 8px;min-width:0}
+.card .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.card .head h4{margin:0;font-size:1.25rem}
+.card ul{font-size:15px}
+.card .imp{margin:10px -18px 0;padding:10px 18px;background:var(--gold-soft);font-size:14px}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--sheet);margin:14px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--serif);font-weight:700;background:var(--gold-soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-top:1.5px solid var(--ink)}
+td b{font-family:var(--serif)}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:44px;margin-bottom:14px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border:1.5px solid var(--wine);color:var(--wine);border-radius:50%;display:grid;place-items:center;font-family:var(--latin);font-weight:700;font-size:17px}
+
+.tier{background:var(--sheet);border:1px solid var(--line);padding:24px 24px 12px;margin-top:22px}
+.tier-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tier-head .lv{font-family:var(--latin);font-style:italic;font-size:22px;color:var(--wine)}
+.tier-head h3{margin:0;font-size:1.5rem}
+.tier-head .deal{font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px}
+
+/* ---------- milestones ---------- */
+.phases{display:grid;gap:18px}
+.phase{background:var(--sheet);border:1px solid var(--line);padding:20px 22px 12px}
+.phase-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-bottom:10px}
+.phase-head h3{margin:0}
+.phase-head .cap{font-family:var(--mono);font-size:12.5px;color:var(--gold)}
+.checks{list-style:none;padding:0;margin:0 0 10px}
+.checks li{margin:0;border-top:1px dashed var(--line)}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:9px 2px;cursor:pointer}
+.checks input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:3px;border:1.5px solid var(--muted);border-radius:2px;display:grid;place-items:center;cursor:pointer;background:var(--paper)}
+.checks input::after{content:"";width:10px;height:6px;border-left:2px solid var(--paper);border-bottom:2px solid var(--paper);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.checks input:checked{background:var(--wine);border-color:var(--wine)}
+.checks input:checked::after{opacity:1}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--wine)}
+.stop{font-size:14px;margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--warn);background:var(--paper)}
+.reset{font:inherit;font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:2px;padding:4px 12px;cursor:pointer}
+.reset:hover{color:var(--ink);border-color:var(--muted)}
+
+/* ---------- scripts ---------- */
+.script{background:var(--sheet);border:1px solid var(--line);margin:14px 0 18px}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--gold-soft)}
+.script-head h4{margin:0;font-size:1rem}
+.copy{font:inherit;font-size:13px;color:var(--wine);background:var(--paper);border:1px solid var(--wine);border-radius:2px;padding:3px 12px;cursor:pointer;white-space:nowrap}
+.script pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:14.5px;line-height:1.8}
+
+.sources{font-size:14px;columns:2 320px;column-gap:32px}
+.sources li{break-inside:avoid}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:1.7}
+footer p{margin:0 0 6px;max-width:86ch}
+
+@media (max-width:820px){
+  .cover{grid-template-columns:1fr}
+  .rung:nth-child(2),.rung:nth-child(3){margin-left:0}
+  .tier{padding:18px 16px 8px}
+}
+@media print{
+  .nav,.copy,.reset{display:none}
+  body{background:#fff}
+  .wrap{gap:40px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章节">
+  <div class="nav-in">
+    <a class="brand" href="#top"><i>Lo</i> 视觉晋升手册</a>
+    <div class="nav-links">
+      <a href="#intel">情报核验</a>
+      <a href="#craft">钞能力</a>
+      <a href="#scene">稀缺场景</a>
+      <a href="#tiers">三级合作</a>
+      <a href="#contract">合同红线</a>
+      <a href="#milestones">里程碑</a>
+      <a href="#appendix">话术模板</a>
+      <a href="#sources">来源</a>
+    </div>
+    <a class="pill" href="#milestones" id="progress-pill" aria-label="里程碑完成进度">0/0</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<!-- ======================= COVER ======================= -->
+<header class="cover">
+  <div>
+    <p class="eyebrow">视觉工作室 18–24 个月作战手册 · 资料核对于 2026 年 12 月</p>
+    <h1 class="title">从样片<br>到主号署名</h1>
+    <p class="subtitle">董洛婉 <span>→</span> 长寇 <span>→</span> 谢安然 的合作阶梯</p>
+    <p class="lede">写给一个每年预算明确（15–35 万元）、懂合同和预算的新人摄影出品人。目标：18–24 个月里，靠作品质量和正规商务流程，依次拿到三位 Lo 圈模特的署名合作，同时让工作室开始回血。</p>
+    <dl class="facts">
+      <div><dt>年度专项预算（元）</dt><dd>15–35万</dd></div>
+      <div><dt>组封神样片</dt><dd>5</dd></div>
+      <div><dt>级合作阶梯</dt><dd>3</dd></div>
+      <div><dt>个月验收周期</dt><dd>24</dd></div>
+    </dl>
+  </div>
+  <div class="ladder" aria-label="三级合作阶梯">
+    <div class="rung"><div class="lv">LEVEL 1 · 第 7–12 个月</div><h4>董洛婉</h4><p>新锐。高规格制片＋出镜费，换主号署名。</p></div>
+    <div class="rung"><div class="lv">LEVEL 2 · 第 13–18 个月</div><h4>长寇</h4><p>成熟商业模特。绑定 Lo 品牌画册／海外特辑，或正式通告。</p></div>
+    <div class="rung"><div class="lv">LEVEL 3 · 第 18–24 个月</div><h4>谢安然</h4><p>破圈艺人。杂志、展览、品牌联名项目里的出品方兼主摄。</p></div>
+  </div>
+</header>
+
+<div class="truths">
+  <h3>先说三句不好听的</h3>
+  <ol>
+    <li><strong>钱买得到档期，买不到主号。</strong>头部模特的主号就是她的广告位。想让她署名发布，要么按商单价付费并走平台报备，要么作品好到她自己想发。没有第三条路。</li>
+    <li><strong>谢安然这一级，18–24 个月内现实的路径是在品牌或杂志项目里当指定摄影／出品方</strong>，而不是个人出钱约拍。这一关的及格线定为“进入她团队的合作名单、拿到正式报价”，完成一次正式项目算优秀。</li>
+    <li><strong>最大的风险不是钱打水漂，而是被圈里贴上“有钱的男粉／金主”标签。</strong>标签一旦贴上，经纪和模特都会默认拒绝。全程只走商务渠道、只谈项目，是成本最低的护城河。</li>
+  </ol>
+</div>
+
+<!-- ======================= 0. INTEL ======================= -->
+<section id="intel">
+  <div class="sec-head">
+    <h2><span class="no">0</span>目标情报核验</h2>
+    <p>能核实的标出处，核实不了的直说。粉丝数变化快，以平台主页实时显示为准。</p>
+  </div>
+
+  <div class="verify">
+    <p><b>检索的局限：</b>搜索引擎几乎抓不到小红书、抖音站内内容。下面的信息来自百科、媒体报道和公开页面的检索结果，部分原文页面在本环境打不开，没有逐字核对。三位的粉丝数都没能核实到具体数字，文中沿用你给的量级。</p>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <div class="head"><h4>谢安然</h4><span class="tag ok">部分已核实</span></div>
+      <ul>
+        <li>1995 年生于浙江杭州，2015 年接触洛丽塔圈，后成为职业 Lolita 商业模特（搜狗百科、百度百科）。</li>
+        <li>有“一年拍 700 多套”的记录，被称作“LO 圈劳模”（新浪、百度百科）。</li>
+        <li>参加过腾讯视频《创造营 2020》，是初舞台唯一穿 Lolita 登台的选手（澎湃）。微博简介写有女团 i-Link 心跳连结成员。</li>
+        <li>商业合作：2024 年 4 月与女装品牌 JORYA weekend 推出首个 Lolita 联名“童话时光姬”系列（COSMO）；日本 Lolita 品牌 Metamorphose 官网公告她出任代言人（公告日期未核实）；做过十三余联名、《逆水寒》时装合作（网易）。</li>
+        <li>微博 2026 年 7 月仍有 Lolita 活动和 BW2026 相关动态。</li>
+        <li>调性：童话、公主、甜系与古典，已经跨到大众女装、游戏、综艺。</li>
+      </ul>
+      <div class="imp"><b>对策含义：</b>“好看的裙子照”她一年产出几百套，你的照片对她毫无稀缺性。她缺的是破圈和高端化的项目资产：杂志、展览、国际品牌语境。</div>
+    </article>
+
+    <article class="card">
+      <div class="head"><h4>长寇</h4><span class="tag ok">部分已核实</span></div>
+      <ul>
+        <li>多篇媒体和视频称她为“顶流 lo 模”，B 站有她的视频《顶流 lo 模一年能拍多少套图》。被评价为圈内最有娃娃感的模特之一，在很多 Lo 娘那里是穿搭风向标（新浪、搜狐）。</li>
+        <li>风格：擅长华丽风和哥特暗黑，能把古典裙穿出暗黑感；带火了“水母头”发型（新浪）。</li>
+        <li>常被拿来和谢安然比较（搜狐 2024 年文章）。</li>
+        <li>微博、B 站是老阵地；图站上能看到“出镜：长寇／摄影：××／裙子：××”这种圈内署名格式（堆糖）。</li>
+      </ul>
+      <div class="imp"><b>对策含义：</b>她的档期大多被品牌新品商拍占着，最短路径是先成为这些品牌的摄影／出品方。样片主攻“华丽＋哥特暗黑”。</div>
+    </article>
+
+    <article class="card">
+      <div class="head"><h4>董洛婉</h4><span class="tag no">未核实</span></div>
+      <ul>
+        <li>多轮中文检索（加上“古典玩偶”“迪士尼”“苏州”等关键词）没有找到任何公开报道或页面。可能是她主要活跃在小红书／抖音站内，搜索引擎不收录；也可能常用账号名和本名不同。</li>
+        <li>下面的方案按你给的画像来写：数万粉，Lo／哥特／花嫁方向，常在苏州、上海，做过古典玩偶一日店长，常拍迪士尼主题。</li>
+        <li><b>你要自己补的核验：</b>① 在主页记下粉丝、获赞与收藏数，看简介里有没有商务邮箱或“合作请私信”；② 翻最近 50 条笔记，统计合作过的摄影、妆娘、品牌，哪些带“赞助／合作”标；③ 看她有没有发过约拍说明或价目。</li>
+      </ul>
+      <div class="imp"><b>相关品牌：</b>古典玩偶，2005 年成立的中国 Lolita 品牌，主理人 B Century（华山），风格是融合哥特、巴洛克、洛可可、维多利亚的“新古典主义”（MIC 博客），上海长宁龙之梦有实体店（Lolita Library）。</div>
+    </article>
+  </div>
+
+  <h3>2026 年的市场背景：品牌手里有钱拍图</h3>
+  <ul>
+    <li>淘天数据：2025 年三坑成交规模同比增长超过 50%，2026 年 618 三坑赛道销售额同比增长近 100%（36 氪、钛媒体报道）。</li>
+    <li>花与珍珠匣《甄嬛传》联名再贩卖出 22 万多件；Lullaby 摇篮曲“古董娃娃墙”系列单日卖出超过 20 万件（36 氪 2026 年 6 月，按售价估算）。</li>
+    <li>裙名正在变成 IP，消费者直接搜裙名下单（品玩）。</li>
+    <li>仲夏物语：2023 年在杭州办七周年茶会，有 20 多人的自有设计团队，门店扩张很快（赢商网，2023 年数据）。</li>
+  </ul>
+  <div class="note"><p><b>含义：</b>品牌需要能快速交付高质量新品图和画册的摄影，这是你最现实的回血来源，也是认识模特最正当的场合。另外，<strong>“裙名＋品牌名”是小红书的搜索入口</strong>：标题和正文一定要写全裙名。</p></div>
+</section>
+
+<!-- ======================= 1. CRAFT ======================= -->
+<section id="craft">
+  <div class="sec-head">
+    <h2><span class="no">1</span>审美与技术的“钞能力”怎么花</h2>
+    <p>钱不该花在机身上，该花在两件事上：让模特愿意被你拍，让成片配得上模特。</p>
+  </div>
+
+  <h3>1.1 为什么机身的贡献不到 15%</h3>
+  <p>小红书和抖音上的成片，是在手机上按 1080 像素左右的宽度、3:4 或 4:5 的比例显示的，还要经过平台压缩。在这个尺寸下，哈苏 X2D 和一台 6000 万像素全画幅机身拍出来的差别，用户看不出，模特和品牌也不会因此选你。决定一组图能不能“封神”的是下面这些：</p>
+  <div class="tbl"><table>
+    <thead><tr><th>要素</th><th class="num">经验权重</th><th>为什么</th><th>钱怎么花</th></tr></thead>
+    <tbody>
+      <tr><td><b>妆面＋毛娘（假发造型）</b></td><td class="num">25%</td><td>Lo 圈照片第一眼看脸和头：娃娃妆眼妆的精度、睫毛、腮红位置，假发卷度、刘海弧度、头饰固定。妆崩一点整组报废。圈里对“照骗、修图过度”很敏感，脸要靠妆撑，不能靠修。</td><td>请一线 Lo 妆娘、毛娘，固定合作，全程跟妆补妆。</td></tr>
+      <tr><td><b>光</b></td><td class="num">20%</td><td>闪光灯能让白裙高光不过曝、黑色天鹅绒和蕾丝的暗部有层次，打出娃娃感需要的大眼神光。会布光，才能在任何场地拍出同一水准，这是摄影师的核心技术。</td><td>两三盏好灯、大型柔光附件，花钱学布光。</td></tr>
+      <tr><td><b>服装与搭配</b></td><td class="num">15%</td><td>裙子本身就是流量：新品、绝版、高价古董裙自带搜索量。裙撑蓬度、衬裙、熨烫、配饰层次，决定画面“贵不贵”。</td><td>借、租或买合适的裙子；现场备挂烫机和备用裙撑。</td></tr>
+      <tr><td><b>场景与置景</b></td><td class="num">15%</td><td>欧式假景棚千篇一律，大家早看腻了。真实空间加上花艺、道具和统一的色彩，才有电影感。</td><td>见第 2 章。</td></tr>
+      <tr><td><b>导演：姿态、情绪、叙事</b></td><td class="num">10%</td><td>一组图要有故事和镜头节奏（全景、中景、特写、细节），不能是 30 张同一个站姿。</td><td>自己做分镜和镜头清单。</td></tr>
+      <tr><td><b>后期：精修与风格调色</b></td><td class="num">10%</td><td>液化、磨皮、裙子褶皱整理是基本功，可以外包；油画感、洛可可调色是你的签名，必须自己做。</td><td>初修外包，调色自己做。</td></tr>
+      <tr><td><b>机身与镜头</b></td><td class="num">5%</td><td>只要达到中高端全画幅的水准，再往上加钱，成片几乎看不出差别。</td><td>一套中高端全画幅就够。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">权重是顾问组的经验判断，不是统计数据，用来决定钱往哪里花。</p>
+
+  <h3>1.2 器材：够用就停（一次性 4–7 万元）</h3>
+  <ul>
+    <li><b>机身（选一台，二手也行）：</b>Sony A7R V、Canon EOS R5 Mark II、Nikon Z8。想要中画幅质感，可以选富士 GFX100S II，价格远低于哈苏。</li>
+    <li><b>镜头：</b>35mm f/1.4（带场景讲故事）、50mm（半身）、85mm f/1.4（特写、娃娃感）、24-70mm f/2.8（现场应变）。</li>
+    <li><b>灯：</b>2–3 盏电池闪光灯（Profoto B10X 系列，或神牛 AD600 Pro II／AD300 Pro），一个大型抛物线或 120cm 八角柔光箱，两个条形箱，一块大柔光布，反光板，色温片。</li>
+    <li><b>现场：</b>笔记本联机拍摄（Capture One），再配一台平板给模特和妆娘实时看片；挂烫机、备用裙撑、夹子；雾机（先确认场地允许）。</li>
+    <li><b>先别买：</b>哈苏、徕卡、第二台高端机身（第一年需要就租）。</li>
+  </ul>
+
+  <h3>1.3 年度预算怎么分</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>科目（万元）</th><th class="num">15 万档</th><th class="num">25 万档（建议）</th><th class="num">35 万档</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>器材（一次性）</td><td class="num">3.8</td><td class="num">5.5</td><td class="num">7.0</td><td>第二年基本为 0，这部分钱转去做品牌合作和海外特辑</td></tr>
+      <tr><td>拜师：1v1 拆片＋付费跟组＋布光课</td><td class="num">2.5</td><td class="num">4.0</td><td class="num">5.0</td><td>按次付费，不买年卡</td></tr>
+      <tr><td><b>样片制片</b>（5 组：模特、妆造、场地、置景、裙子）</td><td class="num">5.8</td><td class="num">9.5</td><td class="num">14.0</td><td>占比不低于 40%，大头花在这里</td></tr>
+      <tr><td>后期外包（初修）</td><td class="num">0.8</td><td class="num">1.5</td><td class="num">2.0</td><td>按张计价，签保密协议</td></tr>
+      <tr><td>差旅、勘景</td><td class="num">0.7</td><td class="num">1.5</td><td class="num">2.5</td><td>江浙沪往返；35 万档含一次新加坡勘景</td></tr>
+      <tr><td>公司注册、合同模板、律师、代账</td><td class="num">0.5</td><td class="num">1.0</td><td class="num">1.5</td><td>合同模板请律师审一次，之后复用</td></tr>
+      <tr><td>账号运营（少量投流、花絮剪辑）</td><td class="num">0.2</td><td class="num">0.5</td><td class="num">1.0</td><td>只给已经自然跑起来的笔记投流</td></tr>
+      <tr><td>预备金</td><td class="num">0.7</td><td class="num">1.5</td><td class="num">2.0</td><td>场地超时、模特改期、补拍</td></tr>
+    </tbody>
+    <tfoot><tr><td>合计</td><td class="num">15.0</td><td class="num">25.0</td><td class="num">35.0</td><td></td></tr></tfoot>
+  </table></div>
+
+  <h3>1.4 用钱跳过“三年打杂期”</h3>
+  <p>打杂期给人三样东西：布光手艺、班底人脉、圈内信用。前两样可以花钱买快一点，第三样只能靠按时交付、按时结款来挣。</p>
+  <ul>
+    <li><b>买手艺：1v1 拆片。</b>找 2–3 位在杭州、上海长期给 Lo 品牌拍新品、或拍高定人像的摄影师。品牌官方号的摄影署名就是名单。按次付费 <span class="tag est">估算 1,000–5,000 元／次</span>，以对方报价为准。带着他们的作品去，请他们讲光位、机位、附件和后期步骤，一次只问 2–3 组图。</li>
+    <li><b>买现场：付费跟组。</b>请老师在商拍或个人企划里给你一个助理或第二机位的位置，你付学习费，或者承担一部分制片费用，换一个“制片／出品”署名。现场学的是节奏：一套裙子拍 40–60 分钟，妆娘什么时候补妆，怎么和模特沟通姿态。</li>
+    <li><b>买班底：妆娘是 Lo 圈真正的信息枢纽。</b>一线妆娘每天给不同的模特化妆，模特会问她“最近谁拍得好”。固定合作 1–2 位妆娘、1 位毛娘，按时结款、不压价，她们是你后面约到模特最重要的推荐人。</li>
+    <li><b>布光在家练：</b>一个人台、一顶假发、一条白裙、一条黑裙，把白裙高光和黑裙暗部练到每次都能复现。比去棚里约人练快得多，也不花模特钱。</li>
+    <li><b>避坑：</b>几百到上万元的“网红摄影课”很多是收割新人的（界面新闻、人人都是产品经理报道过约拍行业的“开班收割”）。只给作品署名出现在品牌官方号上的老师付钱。</li>
+  </ul>
+
+  <h3>1.5 工作流：审美你掌控，体力活外包</h3>
+  <ol class="steps">
+    <li><b>企划（拍摄前 2–4 周）</b>：一页情绪板（3–5 张参考，覆盖光、色、构图）、裙子清单、勘景照、光位图、20–30 个镜头的清单、通告单（时间表、人员、地址、联系人、餐食、换装区）。</li>
+    <li><b>现场</b>：联机拍摄，用平板实时给模特和妆娘看片。模特看到自己好看，配合度和之后发布的意愿都会上来。每套裙 40–60 分钟，按全景、中景、特写、细节拍完再换。另请一个人拍竖版花絮，抖音上的幕后视频常常比成片跑得好。</li>
+    <li><b>选片</b>：当天和模特一起初选。这一步要写进合同（见第 4 章）。</li>
+    <li><b>初修外包</b>：给修图师一份操作规范：脸部液化幅度上限、保留皮肤纹理、清理裙子褶皱和线头、清理背景杂物，附两张“修到这里为止”的样张。按张计价，签保密协议，原片不得外流。</li>
+    <li><b>调色与风格化（自己做）</b>：做 2–3 套自己的预设，比如洛可可粉金、哥特冷暗、花嫁象牙白。油画感靠光比、颗粒、局部加深减淡和色彩分离，不靠滤镜。可参考的视觉坐标：弗拉戈纳尔、布歇的洛可可绘画，维米尔和伦勃朗的光，前拉斐尔派；电影《绝代艳后》（2006）、《宠儿》；摄影师 Tim Walker、Paolo Roversi、Eugenio Recuenco。</li>
+    <li><b>终审与交付</b>：交付清单写明张数、尺寸、各平台版本（小红书 3:4、抖音 9:16、微博原图）。</li>
+    <li><b>发布</b>：小红书发 9 图，首图决定点击；标题和正文写全裙名、品牌、风格词（哥特、花嫁、洛可可）；正文按圈内惯例列出出镜、摄影、妆造、毛娘、后期、裙子、场地。抖音发花絮和成片翻页视频，微博保留完整署名版本。</li>
+  </ol>
+
+  <h3>1.6 五组封神样片企划</h3>
+  <p>样片的模特不找头部，找颜值和比例在线、粉丝 5 千到 5 万的 Lo 娘或专业平面模特，按通告付费 <span class="tag est">估算 800–3,000 元／半天</span>。不要用“互勉”换样片：你需要对成片的发布和使用有完整控制权。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>主题</th><th>对准谁</th><th>场景</th><th>光</th><th>妆造重点</th><th class="num">估算制片</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>哥特暗黑·华丽古典</b></td><td>长寇的方向</td><td>老洋房书房、烛光空间</td><td>低调光，单主灯加轮廓光把黑裙从背景里分出来，烛光色温</td><td>冷白皮、深色唇、水母头</td><td class="num">1.2–2.5 万</td></tr>
+      <tr><td>2</td><td><b>花嫁·白 Lo</b></td><td>董洛婉的方向</td><td>真实小教堂或带拱窗的历史建筑（已取得许可）</td><td>大柔光模拟窗光，控住白裙高光</td><td>头纱、珍珠头饰、清透妆</td><td class="num">1.5–3 万</td></tr>
+      <tr><td>3</td><td><b>洛可可宫廷·新古典</b></td><td>古典玩偶这类品牌的调性</td><td>有镀金装饰的空间，或定制置景加大型花艺</td><td>柔和正面光，粉金色调</td><td>宫廷发型、粉感妆、美人痣</td><td class="num">2.5–4 万</td></tr>
+      <tr><td>4</td><td><b>童话公主·甜系娃娃感</b></td><td>谢安然的方向（原创童话，不碰迪士尼 IP）</td><td>花艺造景的室内</td><td>高调光，大眼神光</td><td>娃娃妆、长卷发</td><td class="num">1.2–2.5 万</td></tr>
+      <tr><td>5</td><td><b>新中式 Lo·园林</b></td><td>三坑跨界热度（如《甄嬛传》联名）</td><td>江南园林式空间（取得包场许可）</td><td>自然光加补光，雨天或雾气</td><td>中式发髻和 Lo 头饰融合</td><td class="num">1.5–3 万</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="6">合计</td><td class="num">7.9–15 万</td></tr></tfoot>
+  </table></div>
+  <p class="small muted">顺序建议：先拍 #1 和 #4（成本低，也最练布光），#3 放在第 5–6 个月当压轴。每组都请一位女性制片助理全程在场。</p>
+</section>
+
+<!-- ======================= 2. SCENE ======================= -->
+<section id="scene">
+  <div class="sec-head">
+    <h2><span class="no">2</span>跨国资源与稀缺场景</h2>
+    <p>场景要稀缺，更要合法能拍、能反复用、能讲出故事。</p>
+  </div>
+
+  <div class="warn">
+    <p><b>先说清三条限制</b></p>
+    <ul>
+      <li><b>迪士尼乐园和邮轮不能当你的商业企划。</b>乐园和邮轮的游客守则限制未经许可的商业拍摄，对成年游客的扮装也有规定；成片里出现迪士尼角色或标志，一商用就有侵权风险。迪士尼只适合私人旅行记录。董洛婉喜欢迪士尼主题，你能给的是原创童话企划，不是去乐园拍。具体规定以乐园和邮轮当期的游客守则为准。</li>
+      <li><b>宗教场所要格外小心。</b>还在使用的教堂多数限制时装拍摄，或者要收费审批，很多不允许进圣所拍。国内宗教场所更敏感，穿 Lo 裙进教堂拍照很容易引发舆论。只选明确接受拍摄申请的场地，拿到许可，避开礼拜时间。</li>
+      <li><b>人员跨境。</b>中国模特赴美拍有酬内容，B 签证一般不允许在美国从事有偿工作，签证类别要请移民律师判断。中国和新加坡从 2024 年 2 月起互免 30 天签证，但有酬工作是否需要工作准证，要按新加坡人力部的规定确认。如果你持外国护照，在中国境内有偿拍摄同样涉及工作许可。</li>
+    </ul>
+  </div>
+
+  <h3>2.1 新加坡：第一个海外特辑的首选</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>地点</th><th>适合主题</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td><b>CHIJMES</b>（前修道院礼拜堂，哥特复兴式）</td><td>花嫁、哥特</td><td>礼拜堂常作婚礼场地，可以洽谈租用</td></tr>
+      <tr><td><b>圣安德烈座堂</b></td><td>哥特</td><td>仍在使用的教堂，需申请，尊重礼拜时间</td></tr>
+      <tr><td><b>新加坡国家美术馆</b>（原最高法院和市政厅）、<b>莱佛士酒店</b></td><td>新古典、殖民风</td><td>洽谈闭馆时段或非公共区域</td></tr>
+      <tr><td><b>滨海湾花园</b>（花穹、云雾林）、<b>新加坡植物园</b></td><td>童话、热带奇幻</td><td>商业拍摄要申请许可；植物园归国家公园局管</td></tr>
+    </tbody>
+  </table></div>
+  <p>好处：上海直飞约 5 小时，30 天互免签证，整体成本 <span class="tag est">估算为美国特辑的三分之一到一半</span>。</p>
+
+  <h3>2.2 美国：真实的哥特与镀金时代</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>类型</th><th>候选地点</th><th>适合主题</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td><b>哥特复兴式礼拜堂、大教堂</b></td><td>杜克大学礼拜堂（北卡）、普林斯顿大学礼拜堂（新泽西）、华盛顿国家大教堂、纽约圣约翰大教堂</td><td>哥特、花嫁</td><td>都有摄影政策，人像拍摄多需预约付费；时装商拍要另外申请</td></tr>
+      <tr><td><b>镀金时代庄园</b></td><td>罗德岛纽波特的庄园群（Rosecliff、The Elms、Marble House 等，由纽波特县保护协会管理）、纽约州塔里敦的 Lyndhurst（哥特复兴式）、长岛的 OHEKA Castle</td><td>洛可可宫廷、哥特、花嫁</td><td>有活动租用和拍摄许可的渠道；费用高、档期紧，提前 2–3 个月申请</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>团队怎么配：</b>在当地找华人 Lo 娘模特和华人妆娘，国内只带你和制片助理。这样避开签证问题，也顺便打开北美华人 Lo 圈的人脉。所有场地以官方当期政策为准。</p>
+
+  <h3>2.3 国内：花钱买“非公开”</h3>
+  <ul>
+    <li><b>历史建筑和老洋房：</b>上海衡复风貌区的老洋房（私宅、会所、民宿，可整栋包场），马勒别墅饭店这样的历史建筑酒店；杭州西湖北山街一带的民国别墅（多数是酒店、餐厅、会所）。按半天或全天谈包场价。</li>
+    <li><b>园林式空间：</b>苏州、杭州的园林式精品酒店和私家园林会所，比公共景区可控：能清场、能布灯、没有游客入镜。公共园林景区的商业拍摄要向管理处申请。</li>
+    <li><b>美术馆闭馆后包场：</b>找美术馆的空间租赁部门，谈闭馆后的 2–4 小时，常常可以和品牌活动、展览开幕捆在一起。</li>
+    <li><b>花艺造景：</b>和一线花艺工作室合作做大型装置 <span class="tag est">估算 1–5 万元／组</span>。拍完让花艺师自己拍作品集，花艺师也是你的传播节点。</li>
+    <li><b>自有签名棚景（第二年再考虑）：</b>与其每次租 300 元一小时的欧式假景棚，不如在杭州租一个空间，请美术置景团队用真古董家具和定制墙面搭一套洛可可或哥特小厅。独占期内只给自己的企划用，过了独占期租给别的摄影师回血。</li>
+  </ul>
+
+  <h3>2.4 让顶流“也想来拍”的，是一份制片规格书</h3>
+  <p>场景只是其中一项。模特和经纪看的是整套规格，写清楚了就是在告诉对方：这是专业项目，不是有钱人想见模特。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>项</th><th>写什么</th></tr></thead>
+    <tbody>
+      <tr><td><b>场景</b></td><td>地点、许可是否已拿到、档期、可用时长、勘景照</td></tr>
+      <tr><td><b>班底</b></td><td>妆娘、毛娘、置景／花艺、修图的名字和账号。她认识的名字越多越放心</td></tr>
+      <tr><td><b>裙子</b></td><td>品牌、系列、尺码已确认</td></tr>
+      <tr><td><b>礼遇与安全</b></td><td>独立换装间、女性制片助理全程在场、餐食与休息、往返接送、拍摄时长上限</td></tr>
+      <tr><td><b>交付</b></td><td>精修张数、交付时间、她可以自由使用的版本、花絮视频</td></tr>
+      <tr><td><b>署名与使用</b></td><td>附合作确认单（第 4 章）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ======================= 3. TIERS ======================= -->
+<section id="tiers">
+  <div class="sec-head">
+    <h2><span class="no">3</span>三级合作：路径、话术与成本</h2>
+    <p>三个咖位对应三种完全不同的交易结构。</p>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>对象</th><th>交易结构</th><th>你提供</th><th>对方得到</th><th>你得到</th></tr></thead>
+    <tbody>
+      <tr><td><b>董洛婉</b>（新锐）</td><td>高规格制片＋出镜费</td><td>全包制片、稀缺场景、完整交付</td><td>一组超出她日常水准的作品、出镜费</td><td>主号署名、新锐模特圈的口碑</td></tr>
+      <tr><td><b>长寇</b>（成熟商业模特）</td><td>绑定品牌商拍，或正式通告</td><td>替品牌承担海外／高规格制片</td><td>品牌拿到画册和特辑；模特拿品牌的正常通告</td><td>品牌官方署名、和她同组拍摄</td></tr>
+      <tr><td><b>谢安然</b>（破圈艺人）</td><td>品牌、杂志、展览项目</td><td>出品方加主摄，联合资方</td><td>破圈和高端化资产</td><td>进入她团队的合作名单</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="verify">
+    <p><b>两条定价规则，先弄懂再出钱</b></p>
+    <ul>
+      <li><b>拍摄（出镜）和发布（主号发帖）是两笔钱。</b>头部的主号发帖按商单价，报价通常参考粉丝量和近期互动。小红书蒲公英、抖音星图上有达人的公开报价，但只有企业认证的品牌或机构账号能看。注册公司后开一个，就能直接看到真实报价，不用听中介的。</li>
+      <li><b>付钱换发布，就是商业合作。</b>《广告法》和《互联网广告管理办法》要求广告可被识别，平台要求商单走蒲公英／星图报备。头部团队不会接受“私下给钱、发帖不报备”，因为违规的后果由她的账号承担。所以要么接受报备价，要么不把付款和发布挂钩，用作品质量争取她自愿发。</li>
+    </ul>
+  </div>
+
+  <!-- Tier 1 -->
+  <article class="tier">
+    <div class="tier-head"><span class="lv">Level 1</span><h3>董洛婉</h3><span class="deal">新锐 · 高规格制片共创或正规约拍 · 第 7–12 个月</span></div>
+    <div class="two">
+      <div>
+        <h4>发起邀约前的作品集门槛</h4>
+        <ul>
+          <li>至少完成 3 组样片，其中 1 组是花嫁或哥特。把它和她主页最好的 5 张放在一起比，你的不能掉档。</li>
+          <li>账号不用大，5,000 粉就行，但要有 1 条赞藏过万，或 3 条过 2,000，证明你的图在 Lo 圈跑得动。</li>
+          <li>有固定的妆娘、毛娘班底，她能在你的署名里看到认识的名字。</li>
+          <li>有一份能直接发出去的制片规格书。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>三条路径</h4>
+        <ul>
+          <li><b>A. 正式约拍（推荐）：</b>你承担全部制片和出镜费，交付精修；作品集使用写进合同。发布不强制，靠作品质量争取。</li>
+          <li><b>B. 共创（不付出镜费）：</b>只有你的场景或企划确实稀缺时才提，比如“新加坡 CHIJMES 礼拜堂花嫁”。提的时候把选择权给她：“共创或约拍都可以。”</li>
+          <li><b>C. 从品牌活动切入：</b>她当过古典玩偶的一日店长，说明和品牌有合作。品牌的线下活动、茶会常需要跟拍摄影。先给品牌拍活动，在工作场合认识她，比私信强得多。</li>
+        </ul>
+      </div>
+    </div>
+    <p><b>联系方式：</b>主页写了商务邮箱就发邮件；写了“合作私信”就私信，第一条消息就把企划、日期、费用、署名写清楚（模板见附录）。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>成本项（一次完整制片）</th><th class="num">估算区间（元）</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>出镜费</td><td class="num">2,000–8,000</td><td>以她的报价为准；不含发布</td></tr>
+        <tr><td>一线妆娘</td><td class="num">800–3,000</td><td>含跟妆</td></tr>
+        <tr><td>毛娘</td><td class="num">500–2,000</td><td>假发造型、定型</td></tr>
+        <tr><td>场地／包场</td><td class="num">1,000–20,000</td><td>老洋房半天到园林酒店全天</td></tr>
+        <tr><td>置景与花艺</td><td class="num">3,000–30,000</td><td>大型花艺装置在高位</td></tr>
+        <tr><td>裙子（借、租、买）</td><td class="num">0–15,000</td><td>和品牌借样衣可以为 0</td></tr>
+        <tr><td>制片助理、灯光助理</td><td class="num">800–2,500</td><td>制片助理必须是女性</td></tr>
+        <tr><td>初修外包</td><td class="num">1,500–5,000</td><td>按张计价</td></tr>
+        <tr><td>餐饮、交通、杂费</td><td class="num">1,000–3,000</td><td></td></tr>
+      </tbody>
+      <tfoot><tr><td>合计</td><td class="num">约 1.1–8.9 万</td><td>推荐配置 3–5 万</td></tr></tfoot>
+    </table></div>
+    <p class="stop"><b>失败信号：</b>她只在小号发或者不发；“档期满”的回复超过两次。这时回到样片阶段，不要加价硬约。</p>
+  </article>
+
+  <!-- Tier 2 -->
+  <article class="tier">
+    <div class="tier-head"><span class="lv">Level 2</span><h3>长寇</h3><span class="deal">成熟商业模特 · 品牌画册／海外特辑，或正式通告 · 第 13–18 个月</span></div>
+    <h4>为什么素人私信“互勉”行不通</h4>
+    <ul>
+      <li><b>档期：</b>顶流商业模特的拍摄日被品牌新品商拍占满，互勉排不进去。</li>
+      <li><b>主号：</b>她的主页是品牌合作的展示橱窗，放一组不知名摄影师的互勉图，对她没有任何收益。</li>
+      <li><b>风险筛选：</b>陌生男性摄影师的私信，团队默认按骚扰或无效信息处理。</li>
+      <li><b>规矩：</b>互勉是同级之间的交换。向顶流发互勉，本身就会被看成不懂规矩。</li>
+    </ul>
+    <div class="two">
+      <div>
+        <h4>路径①：品牌画册／海外特辑（推荐）</h4>
+        <ol>
+          <li><b>找品牌：</b>翻她最近 50 条内容，统计“裙子：@××”出现最多的 3–5 个品牌，这些是她的常驻甲方。</li>
+          <li><b>先给品牌干活：</b>拿样片向这些品牌申请新品图或活动跟拍，按市场价、甚至略低接单，先进入品牌的摄影供应商名单。</li>
+          <li><b>提海外特辑：</b>向品牌主理人提交“新加坡／美国庄园新品特辑”方案。你承担制片（场地许可、置景、差旅、后期），品牌提供样衣并按惯例邀约模特，通告费由品牌按常规合作支付，或双方分摊。署名：品牌官方发布写“摄影／出品：你的工作室”，模特按她和品牌的合同发布。</li>
+          <li><b>提模特偏好：</b>品牌定模特时，说明华丽／哥特系列你希望由长寇出镜，最终由品牌决定。</li>
+        </ol>
+        <p><b>你的成本 <span class="tag est">估算</span>：</b>新加坡 4 天特辑（模特、妆娘、毛娘、你、制片助理、灯光助理共 6 人）8–15 万；美国特辑 15–30 万（含场地许可，用当地华人团队可以压低）。</p>
+      </div>
+      <div>
+        <h4>路径②：个人艺术企划＋正式通告</h4>
+        <ul>
+          <li>通过她主页的商务联系方式发企划书，不要私信打招呼。</li>
+          <li><b>报价结构：</b>拍摄日通告费＋肖像使用范围（作品集、展览、商业各不同）＋主号发布（另计，按商单）＋她指定的妆造团队（可能必须用她的）＋差旅。</li>
+          <li><b>估算 <span class="tag est">估算</span>：</b>国内一天完整制片 5–15 万，其中通告 1–3 万，主号发布另计；小红书图文发布费常用“粉丝数 × 0.05–0.1 元”粗算，60 万粉约 3–6 万。海外 15–30 万以上。一切以对方报价单为准。</li>
+        </ul>
+        <p class="stop"><b>失败信号：</b>品牌只让你拍新品图，从不给你提模特的机会，那就换一个品牌。商务报价远超预算时不砍价，礼貌说明预算，请对方保留联系。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Tier 3 -->
+  <article class="tier">
+    <div class="tier-head"><span class="lv">Level 3</span><h3>谢安然</h3><span class="deal">破圈艺人 · 杂志、展览、海外企划、品牌联名 · 第 18–24 个月</span></div>
+    <p><b>先看她已经有什么：</b>综艺（《创造营 2020》）、女团、大众女装联名（JORYA weekend）、日本 Lo 牌代言（Metamorphose）、国风联名（十三余）、游戏时装（《逆水寒》），再加上一年几百套的商拍。所以她的团队评估你，只看三件事：这个项目能不能让她往“时尚艺人”再走一步；资方是谁、钱是否到位；执行团队能不能保证不翻车。</p>
+    <div class="cards">
+      <div class="card">
+        <h4>钩子 ① 杂志特刊／电子刊封面</h4>
+        <p class="small">和时尚杂志或它的电子刊合作，你做出品方加主摄。杂志出刊名和发布平台，艺人拿封面，你拿“封面摄影”署名。电子刊通常靠粉丝购买，杂志会看她的销量号召力，这对她的团队是正向信号。先和杂志的数字内容团队建立合作，可以从给其他新锐拍内页开始。</p>
+      </div>
+      <div class="card">
+        <h4>钩子 ② 艺术影像展＋画册</h4>
+        <p class="small">比如做一个“中国 Lolita 二十年”影像展：古典玩偶 2005 年成立，正好可以讲一条时间线。多位模特参与，她做压轴，在上海或杭州的美术馆、艺术空间展出，配限量画册。参考：英国摄影师 Kirsty Mitchell 自筹资金多年拍完的童话系列《Wonderland》，后来出了画册、办了展；Tim Walker 的童话式时尚摄影在 V&amp;A 办过个展。展览给艺人的是“艺术”背书，这是商拍给不了的。</p>
+      </div>
+      <div class="card">
+        <h4>钩子 ③ 海外庄园高定企划</h4>
+        <p class="small">你做出品人兼主摄，联合一个品牌出资（她合作过的品牌，或者想进入国际语境的中国 Lo 牌），在美国镀金时代庄园或新加坡殖民建筑里拍一组国际化大片，附一支幕后纪录短片。</p>
+      </div>
+      <div class="card">
+        <h4>钩子 ④ 品牌联名的指定摄影</h4>
+        <p class="small">联名商单的摄影一般由品牌方或代理公司指定。你在路径①里攒下的品牌信用会在这里兑现：品牌提名你，艺人方审核你的作品。</p>
+      </div>
+    </div>
+    <div class="two" style="margin-top:18px">
+      <div>
+        <h4>接洽礼仪</h4>
+        <ul>
+          <li>只走官方商务渠道：微博、小红书简介里的商务邮箱，或经纪公司。不私信本人，不在评论区喊话，不托“认识她的人”带话。</li>
+          <li>第一封邮件：一页项目简介，加一份企划 PDF（情绪板、场地、团队、档期选项、发布渠道、署名与使用范围、预算区间、资方）。预算写区间，不写“价格好商量”。</li>
+          <li>有资方时签三方合同（品牌／出品方／艺人方）。艺人方的审片权通常很宽，预留 20–40% 的废片。</li>
+          <li>拍摄当天配合她的团队（经纪、助理、妆造）。不要求合影，不加私人联系方式，花絮不经审核不发。</li>
+          <li>被拒也回一封简短的感谢信，保持在名单里。半年后带着新作品再联系。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>量级与出资原则 <span class="tag est">估算</span></h4>
+        <ul>
+          <li>数百万粉的艺人，单天拍摄通告加使用授权在数万到十几万元之间；含主号发布的完整项目可能到数十万元以上。差别主要在使用范围、发布平台和是否独家。</li>
+          <li>你的年度预算撑不起单独出资。原则：资方（品牌、杂志、展览合作方）承担一半以上，你自掏部分不超过 15 万。</li>
+        </ul>
+        <h4>现实的验收标准</h4>
+        <ul>
+          <li><b>及格：</b>24 个月内拿到她团队的正式回复和报价，进入备选摄影师名单。</li>
+          <li><b>优秀：</b>完成一次品牌或杂志项目，双方署名发布。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ======================= 4. CONTRACT ======================= -->
+<section id="contract">
+  <div class="sec-head">
+    <h2><span class="no">4</span>防割韭菜与署名权合同红线</h2>
+    <p>每次拍摄都应该变成能累积的声望资产，而不是一次性消费。</p>
+  </div>
+
+  <h3>4.1 有钱新人最常踩的 8 个坑</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>坑</th><th>结果</th><th>怎么防</th></tr></thead>
+    <tbody>
+      <tr><td><b>付了钱，以为买到了主号发布</b></td><td>对方只发小号、不发，或者只在评论区艾特</td><td>合同把“拍摄”和“发布”分开写；发布义务、平台、时间、署名位置都写明</td></tr>
+      <tr><td><b>请了贵模特，妆造、光、场景跟不上</b></td><td>成片配不上模特，对方拒发：主号是她的门面</td><td>先用 5 组样片把班底磨合好，再约高咖位；企划阶段请对方确认参考样片</td></tr>
+      <tr><td><b>被当金主</b></td><td>请吃饭、送裙子、包差旅，没有任何交付约定；圈里叫你“老板”，不叫“老师”</td><td>每一笔钱都对应合同里的交付；不送私人礼物；只谈项目</td></tr>
+      <tr><td><b>中介、“经纪人”说能约到顶流</b></td><td>收了中介费就失联，或者约来的是冒名者</td><td>只认对方主页公开的商务邮箱和认证机构号；钱只打到对方工作室或公司的对公账户</td></tr>
+      <tr><td><b>网红摄影课</b></td><td>几千上万买到一套 PPT 和一个群</td><td>只给署名作品出现在品牌官方号上的老师付钱，按次付</td></tr>
+      <tr><td><b>修图外包泄露原片</b></td><td>模特方震怒，合作直接结束</td><td>修图师签保密协议；原片只走加密网盘，交付后删除</td></tr>
+      <tr><td><b>修图过度，或用 AI 改脸、生成背景却不标注</b></td><td>被扒“照骗”，模特和你一起挨骂；违反平台的 AI 内容标识规则（小红书 2026 年 4 月发布 AI 治理规则）</td><td>合同写明修图标准；用了 AIGC 就按平台规则标注；不用 AI 改模特五官</td></tr>
+      <tr><td><b>买赞刷数据</b></td><td>被平台处罚，圈内人一眼看穿</td><td>只用平台官方投流（薯条、DOU+），只投已经自然跑起来的笔记</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.2 法律底层：四条你必须知道的</h3>
+  <ul>
+    <li><b>拍了不等于能用。</b>《民法典》第 1019 条：未经肖像权人同意，不得制作、使用、公开其肖像；用信息技术手段伪造肖像也算侵权。</li>
+    <li><b>条款含糊，按有利于模特的方式解释。</b>第 1021 条：肖像使用条款理解有争议的，作有利于肖像权人的解释。所以每一种使用场景都要写明。</li>
+    <li><b>约定期限才稳。</b>第 1022 条：没约定使用期限的，任何一方可以随时解除，只需提前合理期限通知；约定了期限的，肖像权人要有正当理由才能解除，造成损失还要赔。作品集使用建议约定“长期”，至少 5 年。</li>
+    <li><b>著作权归属。</b>《著作权法》第 19 条：委托作品的著作权由合同约定，没约定的归受托人。你自己出钱拍的，著作权在你；接品牌委托时，约定你保留作品集展示权。署名权是人身权，不能转让。</li>
+  </ul>
+
+  <h3>4.3 合作确认单：每次拍摄前必签的 10 条</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>条款</th><th>建议写法</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>署名格式</b></td><td>每次发布按“出镜 @× ｜摄影 @你的账号 ｜妆造 @× ｜毛娘 @× ｜裙子 @品牌 ｜场地 ×”署名，写在正文里，不放评论区。抖音可用平台的共创功能（以平台现有功能为准）。</td></tr>
+      <tr><td>2</td><td><b>发布（如约定）</b></td><td>平台（小红书／抖音／微博）、张数（如不少于 6 张）、时间窗（交付后 14 天内）、保留期（发布后至少 12 个月不删除、不隐藏）。发布若付费，走蒲公英／星图报备，发布费在发布并核验后付。</td></tr>
+      <tr><td>3</td><td><b>付款节点</b></td><td>定金 30%（签约）→ 40%（拍摄完成）→ 30%（交付确认；含发布的，发布后付）。付给对方工作室或公司并开票；付给个人的劳务报酬按规定代扣个税。</td></tr>
+      <tr><td>4</td><td><b>选片否决权</b></td><td>模特方可以否决不超过一定比例（建议 30%）的成片；被否决的图你也不得发布。</td></tr>
+      <tr><td>5</td><td><b>修图标准</b></td><td>附参考样张，写明液化幅度、磨皮程度、肤色方向；修改最多 2 轮；交付时限（如精修 9 张，14 天内）。</td></tr>
+      <tr><td>6</td><td><b>二次修改</b></td><td>模特方不得把你的成片二次修图、加滤镜后仍署你的名发布；要改须经你同意，否则去掉摄影署名。</td></tr>
+      <tr><td>7</td><td><b>肖像使用范围</b></td><td>你的作品集、个人账号、参赛、展览、非商业画册：长期。商业用途（品牌广告、出售印刷品）：另行授权、另行付费。双方都不得把肖像和成片用于 AI 训练或生成。</td></tr>
+      <tr><td>8</td><td><b>原片</b></td><td>默认不交付 RAW。如交付，只限个人使用，不得自行修图后署你的名发布。</td></tr>
+      <tr><td>9</td><td><b>取消与改期</b></td><td>写明提前多少天取消怎么处理；模特临时生病可免费改期一次；天气、场地关闭等不可抗力的处理。</td></tr>
+      <tr><td>10</td><td><b>违约与争议</b></td><td>约定的发布未履行或提前删除：退还发布费并付违约金；你逾期交付：按日减免费用。另加保密条款（企划、未发布成片），适用中国法，约定杭州或上海的法院或仲裁。海外拍摄另签英文的模特授权书（model release）和场地授权书（property release）。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.4 让工作室回血</h3>
+  <ul>
+    <li><b>收入来源：</b>① 品牌新品图、画册商拍（第 7 个月起）；② 高端约拍和海外旅拍套餐，卖给愿意为“顶配体验”付费的 Lo 娘（行业报道里一次花上万元约拍的消费者确实存在）；③ 签名棚景出租；④ 画册、展览衍生品（需要模特的商业授权）。</li>
+    <li><b>每次拍摄记一张“声望损益表”：</b>成本对照赞藏、新增粉、被品牌或模特主动询价的次数、署名发布的数量。连续 3 次拍摄都没带来任何询价，说明钱花错了地方。</li>
+    <li><b>主体与财税：</b>开公司（工作室），收支走对公账户。如果你持外国护照，先请律师确认在中国有偿工作的合规路径（比如设立外商投资企业并办理工作许可），不要用代持之类的灰色安排。跨境收入按你的税务居民身份处理，复杂部分交给跨境税务师。</li>
+  </ul>
+
+  <div class="warn">
+    <p><b>职业边界：决定你能不能留在这个圈子</b></p>
+    <ul>
+      <li>只通过商务渠道联系，只谈项目。不加私人微信闲聊，不约饭局，不送私人礼物。</li>
+      <li>拍摄现场必须有女性制片助理和独立换装间；换装、补妆时不拍；不拍合同约定之外的任何镜头。</li>
+      <li>模特拒绝的姿势、服装、镜头，不讨价还价。</li>
+      <li>原片和花絮未经同意不外发。</li>
+      <li>不打听、不公开模特的行程和私人信息，档期只通过商务了解。</li>
+    </ul>
+    <p>这些不是“好人卡”，而是 Lo 圈的筛选机制：模特之间、妆娘之间消息传得很快，越界一次就会被全圈拉黑。</p>
+  </div>
+</section>
+
+<!-- ======================= 5. MILESTONES ======================= -->
+<section id="milestones">
+  <div class="sec-head">
+    <h2><span class="no">5</span>18–24 个月里程碑与验收</h2>
+    <p>每个阶段都有过线标准和止损线。勾选只保存在当前浏览器。</p>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>阶段</th><th>小红书粉丝</th><th>爆款（赞藏）</th><th>圈内节点</th><th>单次预算上限</th><th>回血</th></tr></thead>
+    <tbody>
+      <tr><td><b>第 1–6 个月</b><br><span class="small muted">审美筑基与样片</span></td><td>≥ 3,000</td><td>1 条过万，或 3 条过 2,000</td><td>固定班底 7 人；1 位品牌主理人</td><td>3 万</td><td>—</td></tr>
+      <tr><td><b>第 7–12 个月</b><br><span class="small muted">新锐爆款与品牌圈</span></td><td>≥ 2 万</td><td>3 条过万</td><td>1 个品牌的供应商名单；董洛婉级署名</td><td>6 万（新加坡特辑 12 万）</td><td>≥ 5 万元</td></tr>
+      <tr><td><b>第 13–24 个月</b><br><span class="small muted">长寇与谢安然</span></td><td>≥ 5–10 万</td><td>稳定产出过万笔记</td><td>2 个品牌常驻；杂志或展览 1 次；谢安然团队报价</td><td>自掏 15 万（资方 ≥ 50%）</td><td>覆盖年度支出 ≥ 50%</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-head"><h3>第 1–6 个月｜审美筑基与封神样片</h3><span class="cap">单次 ≤ 3 万 · 阶段 ≤ 15 万</span></div>
+      <ul class="checks">
+        <li><label><input type="checkbox" data-id="p1-1"><span>注册工作室主体，开对公账户；合作确认单模板请律师审过一次</span></label></li>
+        <li><label><input type="checkbox" data-id="p1-2"><span>完成 ≥ 6 次 1v1 拆片、≥ 3 次付费跟组</span></label></li>
+        <li><label><input type="checkbox" data-id="p1-3"><span>器材到位；白裙高光、黑裙暗部的布光练到每次都能复现</span></label></li>
+        <li><label><input type="checkbox" data-id="p1-4"><span>固定班底成型：妆娘 2、毛娘 1、花艺／置景 1、修图 2、女性制片助理 1</span></label></li>
+        <li><label><input type="checkbox" data-id="p1-5"><span>5 组样片全部发布，正文署名规范、裙名写全</span></label></li>
+        <li><label><input type="checkbox" data-id="p1-6"><span>小红书 ≥ 3,000 粉；1 条赞藏过万，或 3 条过 2,000</span></label></li>
+        <li><label><input type="checkbox" data-id="p1-7"><span>和至少 1 位 Lo 品牌主理人或市场负责人有过正式交流</span></label></li>
+      </ul>
+      <p class="stop"><b>止损线：</b>第 6 个月末还没有一条笔记赞藏过 2,000，就不要升级模特咖位，回头查妆造和光。问题通常不在器材。</p>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><h3>第 7–12 个月｜拿下新锐爆款，打入江浙沪 Lo 牌圈</h3><span class="cap">单次 ≤ 6 万 · 新加坡特辑 ≤ 12 万 · 阶段 ≤ 20 万</span></div>
+      <ul class="checks">
+        <li><label><input type="checkbox" data-id="p2-1"><span>完成董洛婉合作，她在主号署名发布（或同级新锐 ≥ 2 位署名发布）</span></label></li>
+        <li><label><input type="checkbox" data-id="p2-2"><span>接到 ≥ 2 单付费品牌商拍（新品图或活动跟拍），进入至少 1 个品牌的摄影供应商名单</span></label></li>
+        <li><label><input type="checkbox" data-id="p2-3"><span>品牌官方号出现你的摄影署名 ≥ 1 次</span></label></li>
+        <li><label><input type="checkbox" data-id="p2-4"><span>完成第一个海外特辑（新加坡优先），至少 1 个品牌参与</span></label></li>
+        <li><label><input type="checkbox" data-id="p2-5"><span>小红书 ≥ 2 万粉；3 条赞藏过万；收到 ≥ 5 次模特或品牌的主动询价</span></label></li>
+        <li><label><input type="checkbox" data-id="p2-6"><span>商拍与约拍收入累计 ≥ 5 万元</span></label></li>
+      </ul>
+      <p class="stop"><b>止损线：</b>第 12 个月末仍没有任何品牌付费合作，第二年先不做海外特辑，把钱花在维护品牌供应商关系上。按 25 万档预算的，这一阶段控制在 10 万以内，新加坡特辑推迟到第 13 个月以后。</p>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><h3>第 13–24 个月｜拍到长寇，敲开谢安然工作室的门</h3><span class="cap">海外特辑自掏 ≤ 15 万 · 谢安然项目资方 ≥ 50% · 年度 ≤ 35 万</span></div>
+      <ul class="checks">
+        <li><label><input type="checkbox" data-id="p3-1"><span>成为 ≥ 2 个 Lo 品牌的常驻摄影，负责过至少 1 个系列的新品画册</span></label></li>
+        <li><label><input type="checkbox" data-id="p3-2"><span>通过品牌项目或正式通告完成长寇合作，品牌官方号和她的主号都署名</span></label></li>
+        <li><label><input type="checkbox" data-id="p3-3"><span>完成 1 个美国特辑（或第二个新加坡／国内高规格包场特辑）</span></label></li>
+        <li><label><input type="checkbox" data-id="p3-4"><span>拿到 1 次杂志内页、电子刊或展览署名</span></label></li>
+        <li><label><input type="checkbox" data-id="p3-5"><span>向谢安然团队提交附资方的正式项目方案，拿到正式回复和报价（及格线）</span></label></li>
+        <li><label><input type="checkbox" data-id="p3-6"><span>完成谢安然项目，双方署名发布（优秀线）</span></label></li>
+        <li><label><input type="checkbox" data-id="p3-7"><span>小红书 ≥ 5–10 万粉；工作室年收入覆盖 ≥ 50% 年度支出</span></label></li>
+      </ul>
+      <p class="stop"><b>止损线：</b>第 18 个月还没有品牌愿意共同出资，就不要单独出资做谢安然项目，继续做长寇级的品牌项目攒信用。</p>
+    </div>
+  </div>
+  <p style="margin-top:14px"><button class="reset" type="button" id="reset">清空勾选</button></p>
+</section>
+
+<!-- ======================= APPENDIX ======================= -->
+<section id="appendix">
+  <div class="sec-head">
+    <h2><span class="no">A</span>话术模板与核验清单</h2>
+    <p>方括号里换成你的内容。原则：具体、有价格、给对方留好拒绝的台阶，不吹捧。</p>
+  </div>
+
+  <div class="script">
+    <div class="script-head"><h4>致新锐模特（董洛婉级）</h4><button class="copy" type="button">复制</button></div>
+<pre>你好，我是【工作室名】的摄影【名字】，作品在这里：【主页链接】。
+
+我们在筹备一组【主题，例如：新加坡 CHIJMES 礼拜堂花嫁】，想邀请你出镜。
+· 日期：【X 月 X 日】（可调整），约【6】小时，含 2 套造型
+· 团队：妆造 @【妆娘】，毛娘 @【毛娘】；现场有女性制片助理和独立换装间
+· 裙子：【品牌·系列】（尺码已和品牌确认），也可以用你自己的裙子
+· 出镜费：【X】元；场地、妆造、餐饮交通全部由我们承担
+· 交付：精修【9】张＋花絮视频 1 条，【14】天内交付，你可以自由发布
+· 署名和使用范围写在附件的合作确认单里，可以按你的习惯改
+
+企划和参考图在附件。档期不合适也完全理解，谢谢你看完。</pre>
+  </div>
+
+  <div class="script">
+    <div class="script-head"><h4>致品牌主理人（长寇路径）</h4><button class="copy" type="button">复制</button></div>
+<pre>【品牌】你好，我是【工作室】的出品人兼摄影【名字】。过去【6】个月我们拍了【5】组 Lo 题材作品（链接），其中【X】组用的是贵品牌的【系列】。
+
+想为贵品牌【下一季／某系列】提一个海外特辑方案：
+· 地点：【新加坡／美国某庄园】，场地许可由我们申请
+· 我们承担：场地、置景、差旅、后期和幕后短片
+· 希望贵品牌提供：样衣，并按惯例邀约模特（华丽／哥特系列我们希望由长寇出镜，最终以品牌决定为准）
+· 交付：画册级精修【30】张、竖版视频【3】条，品牌可在官方渠道使用【12】个月
+· 署名：品牌官方发布时署“摄影／出品：【工作室】”
+
+方案 PDF 在附件。方便的话，约 30 分钟线上聊聊。</pre>
+  </div>
+
+  <div class="script">
+    <div class="script-head"><h4>致艺人商务（谢安然路径，邮件）</h4><button class="copy" type="button">复制</button></div>
+<pre>主题：【项目合作】《项目名》——【杂志／品牌】×【工作室】拍摄邀约
+
+【工作室／经纪公司】商务老师您好：
+
+我们是【工作室】（出品与摄影），正与【资方：杂志／品牌】联合筹备《项目名》，希望邀请谢安然老师出镜。
+· 项目性质：【杂志电子刊封面／艺术影像展／海外企划】
+· 资方与发布：【资方】；【发布平台与时间】
+· 拍摄：【地点】，日期可选【A／B／C】，约【1】天
+· 团队：【摄影、妆造、置景名单及过往作品】，也可以配合老师的御用妆造团队
+· 署名与使用：【范围、期限、地域】
+· 预算区间：【X–Y】元（通告与授权），发布与否可另议
+
+附件是项目方案和团队作品集。方向上如需调整，我们可以按老师的定位修改。期待回复，谢谢。</pre>
+  </div>
+
+  <div class="script">
+    <div class="script-head"><h4>被拒之后</h4><button class="copy" type="button">复制</button></div>
+<pre>收到，谢谢老师回复，理解档期和方向上的考虑。之后有更合适的项目再来联系，祝一切顺利。</pre>
+  </div>
+
+  <h3>出钱之前，自己核验这五件事</h3>
+  <ol>
+    <li><b>商务渠道：</b>只认主页简介里的商务邮箱和认证机构号。</li>
+    <li><b>报价：</b>注册企业后开通小红书蒲公英、抖音星图的品牌账号，直接看达人公开报价，不信二手报价。</li>
+    <li><b>合作网络：</b>统计目标最近 50 条内容的署名（摄影、妆造、品牌），列出“能合作的人”和“她常驻的品牌”。</li>
+    <li><b>风格：</b>记下她赞藏最高的 10 条内容的风格、光线、场景，样片对准这些方向。</li>
+    <li><b>场地：</b>所有海外场地以官方当期的摄影、拍摄政策为准，提前 2–3 个月申请许可。</li>
+  </ol>
+</section>
+
+<!-- ======================= SOURCES ======================= -->
+<section id="sources">
+  <div class="sec-head">
+    <h2><span class="no">S</span>来源</h2>
+    <p>检索于 2026 年 12 月。部分页面只读到检索摘要，未打开原文核对。</p>
+  </div>
+  <ul class="sources">
+    <li>谢安然：<a href="https://baike.sogou.com/v185377564.htm">搜狗百科</a>、<a href="https://baike.baidu.com/item/%E8%B0%A2%E5%AE%89%E7%84%B6/24695288">百度百科</a></li>
+    <li>谢安然：<a href="https://k.sina.cn/article_6376669982_17c14431e00100r93p.html">新浪：lo 圈顶级种草姬，一年拍 700 多套片</a></li>
+    <li>谢安然：<a href="https://m.thepaper.cn/newsDetail_forward_16569050">澎湃：跳舞小人走出音乐盒</a></li>
+    <li>谢安然：<a href="https://www.sina.cn/media/2683370593">谢安然的微博（新浪）</a></li>
+    <li>谢安然：<a href="https://www.cosmopolitancn.com/fashion/detail/34512">COSMO：JORYA weekend 官宣首个联名系列</a></li>
+    <li>谢安然：<a href="https://metamorphose.gr.jp/zh-hant/metamornews/138118">Metamorphose：謝安然出任代言人公告</a></li>
+    <li>谢安然：<a href="https://m.163.com/dy/article/HP1AQ7DS0553BFQP.html">网易：十三余联名与《逆水寒》合作</a></li>
+    <li>长寇：<a href="https://www.bilibili.com/video/BV1jf4y1C7Kq/">B 站：顶流 lo 模一年能拍多少套图</a></li>
+    <li>长寇：<a href="https://k.sina.cn/article_6592308577_188eea56100100vroh.html">新浪：华丽风洛丽塔</a>、<a href="https://k.sina.cn/article_7176811671_1abc5749700100p05e.html">新浪：水母头</a></li>
+    <li>长寇：<a href="https://www.sohu.com/a/755699076_121630135">搜狐：长寇和安然的差别</a>、<a href="https://m-2.duitang.com/blog/?id=1132819830">堆糖：署名格式示例</a></li>
+    <li>古典玩偶：<a href="https://blog.miccostumes.com/?p=7177">MIC 博客品牌介绍</a>、<a href="https://lolitalibrary.com/shop/detail/60">Lolita Library 门店页</a></li>
+    <li>市场：<a href="https://36kr.com/p/3845695762860547">36 氪：洛丽塔连爆千万级爆款</a>、<a href="https://www.tmtpost.com/8021128.html">钛媒体转载</a></li>
+    <li>市场：<a href="https://www.pingwest.com/a/319258">品玩：裙名 IP 化</a>、<a href="https://m.winshang.com/news716017.html">赢商网：仲夏物语</a></li>
+    <li>约拍行业：<a href="https://m.jiemian.com/article/7417977.html">界面：五一约拍火了</a>、<a href="https://www.woshipm.com/it/5427261.html">人人都是产品经理</a>、<a href="https://m.cbndata.com/information/263941">CBNData：一次花费上万元的约拍</a></li>
+    <li>平台规则：<a href="https://post.smzdm.com/p/a95m3ope/">小红书 2026 年 4 月 AI 治理规则（第三方整理）</a></li>
+    <li>法律：《民法典》第 1019、1021、1022 条；《著作权法》第 10、19 条；《广告法》；《互联网广告管理办法》</li>
+  </ul>
+</section>
+
+<footer>
+  <p>估算区间来自公开报道与行业惯例的粗略判断，不是任何一位模特或品牌的真实报价；出钱前以对方的正式报价单为准。</p>
+  <p>场地、签证、平台规则都会变：海外场地以官方当期政策为准，签证与工作许可请咨询移民律师，合同模板请执业律师审核。</p>
+</footer>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "lo-roadmap-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".checks input[type=checkbox]"));
+  var pill = document.getElementById("progress-pill");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) done++; });
+    pill.textContent = done + "/" + boxes.length;
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.dataset.id];
+    b.addEventListener("change", function () {
+      if (b.checked) state[b.dataset.id] = 1; else delete state[b.dataset.id];
+      save(); render();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!confirm("清空所有里程碑勾选？")) return;
+    state = {}; save();
+    boxes.forEach(function (b) { b.checked = false; });
+    render();
+  });
+  render();
+
+  document.querySelectorAll(".script").forEach(function (box) {
+    var btn = box.querySelector(".copy");
+    var text = box.querySelector("pre").textContent;
+    btn.addEventListener("click", function () {
+      function ok() { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制"; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
